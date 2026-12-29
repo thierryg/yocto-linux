@@ -59,7 +59,7 @@ After the course, an engineer can:
 | Slide decks | `presentation/` | One deck per part, a condensed view of the book for the trainer |
 | Labs | `labs/` | Step-by-step exercises with solutions and a teaching layer |
 | Reference card | `refcard/` | BitBake on two A4 pages |
-| PDF output | `build/` | Generated, never committed |
+| PDF output | `build/` | Generated; only the [reference book](build/yocto-reference-book.pdf) is committed |
 
 ### Out of scope
 
@@ -121,7 +121,7 @@ Many published books and tutorials predate the changes below. Each one gets expl
 │   ├── package.json           # Mermaid CLI
 │   ├── requirements.txt       # WeasyPrint
 │   └── style/                 # Style sheets and Mermaid theme
-└── build/                     # Generated PDFs and rendered diagrams, ignored by Git
+└── build/                     # Generated PDFs and rendered diagrams; only yocto-reference-book.pdf is committed
 ```
 
 ## 4. Course map

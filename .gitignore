@@ -1,8 +1,9 @@
 # Local third-party source documents
 book/other/
 
-# Generated PDFs and rendered diagrams
-build/
+# Generated PDFs and rendered diagrams, except the final book
+build/*
+!build/yocto-reference-book.pdf
 
 # Python
 __pycache__/
