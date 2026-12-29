@@ -24,5 +24,6 @@ bitbake-config-build enable-fragment machine/acme-gw4
 ## Remarks
 
 - The device tree is loaded by the firmware, not by U-Boot. A signed boot with U-Boot (Chapter 36) needs another design, because the firmware does not check this file.
+- `recipes-graphics/cairo/cairo_%.bbappend` removes two options that the vendor layer adds when `vc4graphics` is off. Send such a correction to the vendor layer too, and delete the file when it is accepted.
 - `/data` is empty in this image. [Lab 9](../../lab-09-ab-disk-image/README.md) shows how to mount and populate a data partition.
 - Without the RTC on the bus, `dmesg` shows an error from the driver, and the boot continues.

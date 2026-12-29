@@ -199,9 +199,14 @@ S = "${UNPACKDIR}"
 KERNEL_MODULE_AUTOLOAD += "training_beat"
 KERNEL_MODULE_PROBECONF += "training_beat"
 module_conf_training_beat = "options training_beat interval=2"
+
+# Name that images and other recipes use
+RPROVIDES:${PN} += "kernel-module-training-beat"
 ```
 
 **Package names.** The class `kernel-module-split` creates one package for each `.ko` file. Its name contains the module name, with underscores replaced by hyphens, and the kernel version: `kernel-module-training-beat-6.18.59-yocto-standard`. The package also provides the short name `kernel-module-training-beat`. Use the short name in images. The package `training-beat` is empty and depends on all modules of the recipe.
+
+BitBake needs the line `RPROVIDES` to use the short name for an external module. The packages are split during the build, but BitBake selects the recipe before it. The kernel recipe claims every name that begins with `kernel-module-`, in `PACKAGES_DYNAMIC`. Without the line, BitBake connects the short name to the kernel recipe. The image then fails in `do_rootfs`, although the package exists in `tmp/`.
 
 **Autoloading.** A driver for a device that the kernel can enumerate (USB, PCI, device tree) needs nothing: udev loads it from the module alias. For the others, `KERNEL_MODULE_AUTOLOAD` writes a file in `modules-load.d/`. The list contains module names, and the variable must be visible **in the recipe that builds the module**. For a module of the kernel tree, such as `softdog`, set it in the kernel append file or in the machine file, not in the image.
 
@@ -347,6 +352,7 @@ Practical rules:
 | `Package Version (...) does not match of kernel being built` | `PV` and the version in the kernel makefile differ | Update `LINUX_VERSION`, which sets `PV`, together with `SRCREV` |
 | `version magic ... should be ...` when loading a module | Image and module from different kernel builds | Update both. Do not mix a new kernel with old module packages |
 | The module is installed but not loaded | `KERNEL_MODULE_AUTOLOAD` set in the wrong recipe, or wrong name | Check `modules-load.d/` in the package with `oe-pkgdata-util list-pkg-files` |
+| `Couldn't find anything to satisfy 'kernel-module-...'` in `do_rootfs`, for an external module | The recipe does not declare the name, so BitBake looks for it in the kernel | Add `RPROVIDES:${PN} += "kernel-module-..."` |
 | `Nothing RPROVIDES 'kernel-module-...'` | The option is `=y` or not set | Use `RRECOMMENDS`, or fix the configuration |
 | `fitImage is no longer supported as a KERNEL_IMAGETYPE(S)` | Machine file written for 5.2 or older | Move to a FIT recipe |
 

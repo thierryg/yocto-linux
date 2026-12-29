@@ -15,3 +15,6 @@ S = "${UNPACKDIR}"
 KERNEL_MODULE_AUTOLOAD += "training_beat"
 KERNEL_MODULE_PROBECONF += "training_beat"
 module_conf_training_beat = "options training_beat interval=2"
+
+# Without this line, BitBake looks for the name in the kernel recipe.
+RPROVIDES:${PN} += "kernel-module-training-beat"

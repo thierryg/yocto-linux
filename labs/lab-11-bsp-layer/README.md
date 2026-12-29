@@ -103,6 +103,8 @@ bitbake core-image-minimal
 
 The dry run shows how much comes from shared state. The kernel, U-Boot, and the firmware of this machine are built or downloaded locally. Plan for about an hour on a normal workstation.
 
+> **Note:** With the revision of `meta-raspberrypi` that we tested (`e1c517a`), `cairo` fails with `invalid PACKAGECONFIG(s): egl`. The vendor layer adds this option when the machine does not have `vc4graphics`, but `cairo` 1.18 no longer has it. Correct it in your layer, for your machine only. This is a normal part of BSP work: vendors test their reference configuration, not yours.
+
 Check that the layer has no effect on other machines:
 
 ```bash

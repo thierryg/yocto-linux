@@ -81,6 +81,7 @@ Write `training-beat_1.0.bb`. Requirements:
 1. It uses the class `module`.
 2. The module loads at boot, without any action by a user.
 3. The interval is 2 seconds on the target, without a change to the C file.
+4. BitBake finds this recipe when an image asks for `kernel-module-training-beat`. Section 24.4 explains why this is not automatic.
 
 ```bash
 bitbake -n training-beat | grep linux-yocto
