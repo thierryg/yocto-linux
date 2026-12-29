@@ -1,0 +1,46 @@
+{
+  "theme": "base",
+  "htmlLabels": false,
+  "themeVariables": {
+    "fontFamily": "DejaVu Sans, Arial, sans-serif",
+    "fontSize": "15px",
+    "primaryColor": "#e8f0f8",
+    "primaryBorderColor": "#1f4e79",
+    "primaryTextColor": "#14212e",
+    "lineColor": "#44586b",
+    "secondaryColor": "#fdf1dc",
+    "tertiaryColor": "#f4f6f8",
+    "noteBkgColor": "#fdf1dc",
+    "noteBorderColor": "#c98a1b"
+  },
+  "sequence": {
+    "useMaxWidth": false,
+    "mirrorActors": false,
+    "wrap": true,
+    "width": 130,
+    "actorMargin": 22,
+    "messageFontSize": 14,
+    "noteFontSize": 13,
+    "actorFontSize": 14,
+    "diagramMarginX": 10
+  },
+  "flowchart": {
+    "useMaxWidth": false,
+    "nodeSpacing": 28,
+    "rankSpacing": 34,
+    "padding": 10,
+    "wrappingWidth": 210
+  },
+  "class": {
+    "useMaxWidth": false
+  },
+  "state": {
+    "useMaxWidth": false
+  },
+  "timeline": {
+    "useMaxWidth": false
+  },
+  "gantt": {
+    "useMaxWidth": false
+  }
+}

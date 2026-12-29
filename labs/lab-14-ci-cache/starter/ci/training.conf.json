@@ -1,0 +1,31 @@
+{
+    "description": "Course image, OE-Core 6.0.5, pinned revisions",
+    "sources": {
+        "bitbake": {
+            "git-remote": {
+                "uri": "https://git.openembedded.org/bitbake",
+                "branch": "2.18",
+                "rev": "6e260eb6ab1631607ea414d9ff8ede1155faa5d9"
+            }
+        },
+        "openembedded-core": {
+            "git-remote": {
+                "uri": "https://git.openembedded.org/openembedded-core",
+                "branch": "wrynose",
+                "rev": "16a03ed6c2db2fa1d7edac4f288a74958a00eb9f"
+            }
+        }
+    },
+    "bitbake-setup": {
+        "configurations": [
+            {
+                "name": "training",
+                "description": "training-image for qemuarm64",
+                "bb-layers": ["openembedded-core/meta"],
+                "bb-layers-file-relative": ["../meta-training"],
+                "oe-fragments": ["machine/qemuarm64"]
+            }
+        ]
+    },
+    "version": "1.0"
+}

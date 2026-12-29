@@ -1,0 +1,26 @@
+[Unit]
+Description=ACME gateway telemetry
+RequiresMountsFor=/data
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/acme-telemetry /data/telemetry
+User=acme-telemetry
+WatchdogSec=30
+Restart=on-failure
+
+# The service needs one writable directory, and nothing else.
+ProtectSystem=strict
+ReadWritePaths=/data/telemetry
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+SystemCallFilter=@system-service
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target

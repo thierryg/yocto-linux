@@ -1,0 +1,8 @@
+# short-description: ACME gateway: U-Boot environment, two slots, data
+# No mount points here: wic would edit fstab in the disk image only, and the
+# update bundle would then install a different root file system.
+bootloader --ptable gpt
+part --source bootimg_partition --ondisk vda --fstype=vfat --part-name boot --label boot --active --align 4096 --fixed-size 64M
+part --source rawcopy --ondisk vda --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.ext4" --part-name rootfs_a --align 4096 --fixed-size ${ACME_SLOT_SIZE}
+part --source rawcopy --ondisk vda --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.ext4" --part-name rootfs_b --align 4096 --fixed-size ${ACME_SLOT_SIZE}
+part --ondisk vda --fstype=ext4 --part-name data --label data --align 4096 --fixed-size ${ACME_DATA_SIZE}

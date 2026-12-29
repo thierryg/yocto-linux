@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#14212e">
+  <rect width="760" height="392" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" text-anchor="start">On the device</text>
+  <text x="430" y="28" font-size="15" font-weight="bold" text-anchor="start">Kept by the manufacturer</text>
+  <rect x="20" y="42" width="370" height="46" rx="5" stroke="#2e7d4f" fill="#edf7f1"/>
+  <text x="205.0" y="62" text-anchor="middle" font-size="13">Applications and their configuration</text>
+  <text x="205.0" y="79" text-anchor="middle" font-size="11">your code, containers, web interface</text>
+  <rect x="20" y="96" width="370" height="46" rx="5" stroke="#2e7d4f" fill="#edf7f1"/>
+  <text x="205.0" y="116" text-anchor="middle" font-size="13">System services</text>
+  <text x="205.0" y="133" text-anchor="middle" font-size="11">init system, network, updates, logs</text>
+  <rect x="20" y="150" width="370" height="46" rx="5" stroke="#2e7d4f" fill="#edf7f1"/>
+  <text x="205.0" y="170" text-anchor="middle" font-size="13">Libraries and C library</text>
+  <text x="205.0" y="187" text-anchor="middle" font-size="11">the ABI that the SDK must match</text>
+  <rect x="20" y="204" width="370" height="46" rx="5" stroke="#1f4e79" fill="#ecf3fa"/>
+  <text x="205.0" y="224" text-anchor="middle" font-size="13">Linux kernel, modules, device tree</text>
+  <text x="205.0" y="241" text-anchor="middle" font-size="11">drivers, scheduling, file systems</text>
+  <rect x="20" y="258" width="370" height="46" rx="5" stroke="#c98a1b" fill="#fdf5e6"/>
+  <text x="205.0" y="278" text-anchor="middle" font-size="13">Boot firmware</text>
+  <text x="205.0" y="295" text-anchor="middle" font-size="11">SPL, TF-A, OP-TEE, U-Boot or UEFI</text>
+  <rect x="20" y="312" width="370" height="46" rx="5" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="205.0" y="332" text-anchor="middle" font-size="13">SoC boot ROM and fuses</text>
+  <text x="205.0" y="349" text-anchor="middle" font-size="11">fixed by the silicon vendor</text>
+  <text x="20" y="380" font-size="11" text-anchor="start">Root file system in green, kernel in blue, boot firmware in orange</text>
+  <rect x="430" y="42" width="310" height="46" rx="5" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="585.0" y="62" text-anchor="middle" font-size="13">Cross toolchain and SDK</text>
+  <text x="585.0" y="79" text-anchor="middle" font-size="11">same compiler, same libraries</text>
+  <rect x="430" y="96" width="310" height="46" rx="5" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="585.0" y="116" text-anchor="middle" font-size="13">Debug symbols</text>
+  <text x="585.0" y="133" text-anchor="middle" font-size="11">read a core dump from the field</text>
+  <rect x="430" y="150" width="310" height="46" rx="5" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="585.0" y="170" text-anchor="middle" font-size="13">Pinned sources and patches</text>
+  <text x="585.0" y="187" text-anchor="middle" font-size="11">rebuild the release in five years</text>
+  <rect x="430" y="204" width="310" height="46" rx="5" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="585.0" y="224" text-anchor="middle" font-size="13">License manifest and sources</text>
+  <text x="585.0" y="241" text-anchor="middle" font-size="11">copyleft obligations</text>
+  <rect x="430" y="258" width="310" height="46" rx="5" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="585.0" y="278" text-anchor="middle" font-size="13">SBOM and CVE report</text>
+  <text x="585.0" y="295" text-anchor="middle" font-size="11">answers for customers and authorities</text>
+  <rect x="430" y="312" width="310" height="46" rx="5" stroke="#b3261e" fill="#fcefee"/>
+  <text x="585.0" y="332" text-anchor="middle" font-size="13">Signing keys</text>
+  <text x="585.0" y="349" text-anchor="middle" font-size="11">never in the build tree</text>
+  <line x1="410" y1="42" x2="410" y2="358" stroke="#c3ced8"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 488" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#14212e">
+  <rect width="760" height="488" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" text-anchor="start">Higher layers add to the lower ones, or change them with append files</text>
+  <text x="20" y="56" font-size="11" font-weight="bold" text-anchor="start" fill="#44586b">Layer</text>
+  <text x="540" y="56" font-size="11" font-weight="bold" text-anchor="start" fill="#44586b">Owner and rule</text>
+  <rect x="20" y="66" width="490" height="44" rx="5" stroke="#2e7d4f" fill="#edf7f1"/>
+  <text x="265.0" y="85" text-anchor="middle" font-size="13">meta-acme-app</text>
+  <text x="265.0" y="102" text-anchor="middle" font-size="11">images, applications, services</text>
+  <text x="540" y="93" font-size="12" text-anchor="start">You: edit freely</text>
+  <rect x="20" y="118" width="490" height="44" rx="5" stroke="#2e7d4f" fill="#edf7f1"/>
+  <text x="265.0" y="137" text-anchor="middle" font-size="13">meta-acme-distro</text>
+  <text x="265.0" y="154" text-anchor="middle" font-size="11">policy: init system, features, versions</text>
+  <text x="540" y="145" font-size="12" text-anchor="start">You: edit freely</text>
+  <rect x="20" y="170" width="490" height="44" rx="5" stroke="#2e7d4f" fill="#edf7f1"/>
+  <text x="265.0" y="189" text-anchor="middle" font-size="13">meta-acme-bsp</text>
+  <text x="265.0" y="206" text-anchor="middle" font-size="11">custom boards, kernel fragments, device trees</text>
+  <text x="540" y="197" font-size="12" text-anchor="start">You: edit freely</text>
+  <rect x="20" y="222" width="490" height="44" rx="5" stroke="#c98a1b" fill="#fdf5e6"/>
+  <text x="265.0" y="241" text-anchor="middle" font-size="13">Software layers</text>
+  <text x="265.0" y="258" text-anchor="middle" font-size="11">meta-virtualization, meta-security, meta-rauc</text>
+  <text x="540" y="249" font-size="12" text-anchor="start">Community: append only</text>
+  <rect x="20" y="274" width="490" height="44" rx="5" stroke="#c98a1b" fill="#fdf5e6"/>
+  <text x="265.0" y="293" text-anchor="middle" font-size="13">SoC vendor BSP layer</text>
+  <text x="265.0" y="310" text-anchor="middle" font-size="11">machines, kernel, boot firmware</text>
+  <text x="540" y="301" font-size="12" text-anchor="start">Vendor: append only</text>
+  <rect x="20" y="326" width="490" height="44" rx="5" stroke="#c98a1b" fill="#fdf5e6"/>
+  <text x="265.0" y="345" text-anchor="middle" font-size="13">meta-openembedded</text>
+  <text x="265.0" y="362" text-anchor="middle" font-size="11">meta-oe, meta-python, meta-networking</text>
+  <text x="540" y="353" font-size="12" text-anchor="start">Community: append only</text>
+  <rect x="20" y="378" width="490" height="44" rx="5" stroke="#1f4e79" fill="#ecf3fa"/>
+  <text x="265.0" y="397" text-anchor="middle" font-size="13">openembedded-core (meta)</text>
+  <text x="265.0" y="414" text-anchor="middle" font-size="11">toolchain, C library, base recipes, classes</text>
+  <text x="540" y="405" font-size="12" text-anchor="start">Yocto Project: append only</text>
+  <rect x="20" y="436" width="490" height="34" rx="5" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="265.0" y="458" text-anchor="middle" font-size="13">BitBake: reads all layers, builds nothing by itself</text>
+  <text x="540" y="458" font-size="12" text-anchor="start">Not a layer</text>
+</svg>

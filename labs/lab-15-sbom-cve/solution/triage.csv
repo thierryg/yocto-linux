@@ -1,0 +1,9 @@
+cve,affected_code,reachable,decision,evidence,owner,review_date
+CVE-2023-53154,cJSON.c parse_object,yes,backport,patch 3ef4e4e in 1.7.18,app-team,at next upgrade
+CVE-2024-31755,cJSON.c cJSON_SetValuestring,yes,backport,patch 7e4d5da in 1.7.18,app-team,at next upgrade
+CVE-2025-57052,cJSON_Utils.c,no,not-applicable-config,file not compiled in do_compile,app-team,if cJSON_Utils.c is enabled
+CVE-2026-29036,cJSON_Utils.c,no,not-applicable-config,file not compiled in do_compile,app-team,if cJSON_Utils.c is enabled
+CVE-2026-67215,cJSON_Utils.c,no,not-applicable-config,file not compiled in do_compile,app-team,if cJSON_Utils.c is enabled
+CVE-2026-67217,cJSON_Utils.c,no,not-applicable-config,file not compiled in do_compile,app-team,if cJSON_Utils.c is enabled
+CVE-2026-87933,cJSON_Utils.c,no,not-applicable-config,file not compiled in do_compile,app-team,if cJSON_Utils.c is enabled
+CVE-2026-67216,cJSON.c cJSON_Compare,not called by the product,vulnerable-investigating,no release with a fix,security-team,every release

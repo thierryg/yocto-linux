@@ -1,0 +1,30 @@
+# Lab 2 solution: values computed by BitBake 2.18 with MACHINE = "qemuarm64".
+# verify.sh ignores spaces at the start and at the end, and repeated spaces.
+# Part A. Assignment operators
+P01=one
+P02=recipe
+P03=inc
+P04=two
+P05=v2
+P06=v1
+P07=first mid-last
+# Part B. Append, prepend, and remove
+P08=three four two
+P09=b c d
+P10=usb-host
+# Part C. Conditional overrides
+P11=board
+P12=base board
+P13=board
+P14=board all
+# Part D. Several files
+P15=local
+P16=recipe
+P17=local
+P18=recipe
+# Part E. Python, variants, and missing variables
+P19=python
+P20=bbappend python
+P21=target
+P21-native=host
+P22=${P_MISSING}/bin

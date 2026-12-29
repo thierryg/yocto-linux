@@ -1,0 +1,6 @@
+# short-description: U-Boot environment, two root file system slots, and data
+part --source bootimg_partition --ondisk vda --fstype=vfat --part-name boot --label boot --align 4096 --fixed-size 32M
+part --source rawcopy --ondisk vda --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.ext4" --part-name rootfs-a --align 4096 --fixed-size 512M
+part --source rawcopy --ondisk vda --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.ext4" --part-name rootfs-b --align 4096 --fixed-size 512M
+part --ondisk vda --fstype=ext4 --part-name data --label data --align 4096 --fixed-size 512M
+bootloader --ptable gpt

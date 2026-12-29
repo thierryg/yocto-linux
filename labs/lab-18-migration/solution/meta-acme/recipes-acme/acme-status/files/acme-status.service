@@ -1,0 +1,9 @@
+[Unit]
+Description=Acme gateway status report
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/acme-status
+
+[Install]
+WantedBy=multi-user.target

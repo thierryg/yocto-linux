@@ -1,0 +1,68 @@
+# Lab 14: GitHub Actions workflow with self-hosted runners.
+# Register the runners with --ephemeral, and put the writers in a runner group
+# that only this workflow on the main branch may use.
+# Do not use self-hosted runners in a public repository.
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  parse:
+    runs-on: [self-hosted, yocto-reader]
+    timeout-minutes: 60
+    env:
+      CI_ROLE: reader
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get BitBake
+        run: git clone --quiet --branch yocto-6.0.5 --depth 1 https://git.openembedded.org/bitbake
+      - name: Parse all recipes
+        run: ci/run.sh parse
+
+  build:
+    needs: parse
+    # A pull request never reaches a runner that can write to the cache.
+    runs-on: [self-hosted, "${{ github.event_name == 'pull_request' && 'yocto-reader' || 'yocto-writer' }}"]
+    timeout-minutes: 360
+    env:
+      CI_ROLE: ${{ github.event_name == 'pull_request' && 'reader' || 'writer' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get BitBake
+        run: git clone --quiet --branch yocto-6.0.5 --depth 1 https://git.openembedded.org/bitbake
+      - name: Log in to the hash equivalence server
+        if: github.event_name != 'pull_request'
+        env:
+          HASHSERV_NETRC: ${{ secrets.HASHSERV_NETRC }}
+        run: |
+          umask 077
+          printf '%s\n' "$HASHSERV_NETRC" > ~/.netrc
+      - name: Build
+        run: ci/run.sh build
+      - name: Test on QEMU
+        run: ci/run.sh test
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          PUBLISH_DIR: ${{ github.workspace }}/release
+        run: ci/run.sh publish
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: |
+            ci-work/builds/training/build/tmp/log/oeqa/
+            ci-work/builds/training/config/sources-fixed-revisions.json
+            release/

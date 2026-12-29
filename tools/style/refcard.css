@@ -1,0 +1,20 @@
+@page {
+  size: A4 landscape;
+  margin: 6mm 7mm 8mm;
+  @bottom-left { content: "Yocto Project 6.0 (Wrynose), BitBake 2.18"; font: 6pt "DejaVu Sans", sans-serif; color: #5b6b7a; }
+  @bottom-right { content: counter(page) "/" counter(pages); font: 6pt "DejaVu Sans", sans-serif; color: #5b6b7a; }
+}
+html { font: 7.6pt/1.3 "DejaVu Sans", sans-serif; color: #1a222b; }
+main { columns: 3; column-gap: 5mm; column-fill: auto; }
+h1 { font-size: 13pt; margin: 0 0 2mm; padding: 1.8mm 2.5mm; background: #14304c; color: white; }
+h2 { font-size: 9pt; margin: 2.6mm 0 0.8mm; padding: 0.5mm 1.5mm; background: #1f4e79; color: white; break-after: avoid; }
+h2 code { background: none; color: white; }
+p { margin: 0 0 1mm; }
+section { break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 0; }
+thead { display: none; }
+td { padding: 0.45mm 1mm; border-bottom: 0.3pt solid #c3ced8; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f3f6f9; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 7pt; color: #14304c; white-space: pre-wrap; }
+pre { font-size: 7pt; line-height: 1.25; margin: 0 0 1mm; padding: 1mm 1.5mm; background: #f3f6f9; white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline !important; padding: 0 !important; text-indent: 0 !important; }

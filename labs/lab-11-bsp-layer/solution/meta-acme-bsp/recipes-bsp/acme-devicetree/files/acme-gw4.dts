@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* ACME GW4: Raspberry Pi 4 Model B with an RTC, a status LED, and a reset button */
+#include "broadcom/bcm2711-rpi-4-b.dts"
+#include <dt-bindings/input/linux-event-codes.h>
+
+/ {
+	compatible = "acme,gw4", "raspberrypi,4-model-b", "brcm,bcm2711";
+	model = "ACME GW4 gateway";
+
+	gpio-keys {
+		compatible = "gpio-keys";
+
+		factory-reset {
+			label = "factory-reset";
+			linux,code = <KEY_RESTART>;
+			gpios = <&gpio 27 GPIO_ACTIVE_LOW>;
+		};
+	};
+};
+
+&leds {
+	led-status {
+		label = "acme:green:status";
+		gpios = <&gpio 17 GPIO_ACTIVE_HIGH>;
+		linux,default-trigger = "heartbeat";
+	};
+};
+
+&i2c1 {
+	status = "okay";
+
+	rtc@51 {
+		compatible = "nxp,pcf85063a";
+		reg = <0x51>;
+	};
+};
+
+/* The radio is not mounted on this board. */
+&bt {
+	status = "disabled";
+};
+
+&mmcnr {
+	status = "disabled";
+};

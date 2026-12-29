@@ -1,0 +1,18 @@
+[Unit]
+Description=ACME gateway boot health check
+# rauc-mark-good.service requires boot-complete.target: no success, no mark-good.
+Before=boot-complete.target
+After=local-fs.target acme-telemetry.service
+# A failed check costs one boot attempt, then U-Boot returns to the other slot.
+FailureAction=reboot
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/acme-health
+TimeoutStartSec=60
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+RequiredBy=boot-complete.target

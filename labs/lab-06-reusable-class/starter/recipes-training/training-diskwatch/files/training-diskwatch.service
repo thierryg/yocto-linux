@@ -1,0 +1,11 @@
+[Unit]
+Description=Warning when the root file system fills up
+
+[Service]
+EnvironmentFile=-/etc/default/training-diskwatch
+ExecStart=/usr/bin/training-diskwatch
+Restart=on-failure
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

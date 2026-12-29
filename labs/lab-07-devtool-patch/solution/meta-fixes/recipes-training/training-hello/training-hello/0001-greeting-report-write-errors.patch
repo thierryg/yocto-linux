@@ -1,0 +1,28 @@
+From 55ce4f388bead1c69e5947c807034d32b5dc5a50 Mon Sep 17 00:00:00 2001
+From: Course Participant <participant@example.com>
+Date: Tue, 29 Dec 2026 00:30:50 +0000
+Subject: [PATCH] greeting: report write errors
+
+The standard output is buffered, so printf() succeeds even when the
+text cannot be written later. Flush the stream and check the result,
+so that scripts see the error in the exit status.
+
+Upstream-Status: Pending [course exercise, not sent yet]
+Signed-off-by: Course Participant <participant@example.com>
+---
+ greeting.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/greeting.c b/greeting.c
+index 6f718ba..b08fd24 100644
+--- a/greeting.c
++++ b/greeting.c
+@@ -4,5 +4,7 @@
+ 
+ int greeting_print(const char *name)
+ {
+-	return printf("Hello, %s!\n", name) < 0 ? -1 : 0;
++	if (printf("Hello, %s!\n", name) < 0)
++		return -1;
++	return fflush(stdout) ? -1 : 0;
+ }

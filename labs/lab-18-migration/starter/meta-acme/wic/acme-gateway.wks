@@ -1,0 +1,4 @@
+# Gateway disk: root file system and a data partition
+part /     --source rootfs --fstype=ext4 --label root --align 4096
+part /data --fstype=ext4 --label data --size 64 --align 4096
+bootloader --ptable gpt

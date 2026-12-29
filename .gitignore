@@ -1,0 +1,13 @@
+# Local third-party source documents
+book/other/
+
+# Generated PDFs and rendered diagrams
+build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node.js
+node_modules/

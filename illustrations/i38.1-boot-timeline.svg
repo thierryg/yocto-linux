@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#14212e">
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="20" y="28" font-size="13" font-weight="bold" text-anchor="start">Before</text>
+  <rect x="20" y="38" width="64" height="46" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="52.0" y="58" font-size="11" text-anchor="middle">Firmware</text>
+  <text x="52.0" y="74" font-size="11" text-anchor="middle">0.8 s</text>
+  <rect x="84" y="38" width="208" height="46" stroke="#c98a1b" fill="#fdf5e6"/>
+  <text x="188.0" y="58" font-size="11" text-anchor="middle">U-Boot</text>
+  <text x="188.0" y="74" font-size="11" text-anchor="middle">2.6 s</text>
+  <rect x="292" y="38" width="176" height="46" stroke="#1f4e79" fill="#ecf3fa"/>
+  <text x="380.0" y="58" font-size="11" text-anchor="middle">Kernel</text>
+  <text x="380.0" y="74" font-size="11" text-anchor="middle">2.2 s</text>
+  <rect x="468" y="38" width="272" height="46" stroke="#2e7d4f" fill="#edf7f1"/>
+  <text x="604.0" y="58" font-size="11" text-anchor="middle">User space</text>
+  <text x="604.0" y="74" font-size="11" text-anchor="middle">3.4 s</text>
+  <path d="M740 32V94" stroke="#b3261e" stroke-width="2"/>
+  <text x="740.0" y="110" font-size="12" font-weight="bold" text-anchor="end" fill="#b3261e">application ready: 9.0 s</text>
+  <text x="20" y="140" font-size="13" font-weight="bold" text-anchor="start">After</text>
+  <rect x="20" y="150" width="48" height="46" stroke="#5b6b7a" fill="#f4f6f8"/>
+  <text x="44.0" y="178" font-size="11" text-anchor="middle">0.6</text>
+  <rect x="68" y="150" width="24" height="46" stroke="#c98a1b" fill="#fdf5e6"/>
+  <text x="80.0" y="178" font-size="11" text-anchor="middle">0.3</text>
+  <rect x="92" y="150" width="72" height="46" stroke="#1f4e79" fill="#ecf3fa"/>
+  <text x="128.0" y="170" font-size="11" text-anchor="middle">Kernel</text>
+  <text x="128.0" y="186" font-size="11" text-anchor="middle">0.9 s</text>
+  <rect x="164" y="150" width="96" height="46" stroke="#2e7d4f" fill="#edf7f1"/>
+  <text x="212.0" y="170" font-size="11" text-anchor="middle">User space</text>
+  <text x="212.0" y="186" font-size="11" text-anchor="middle">1.2 s</text>
+  <path d="M260 144V206" stroke="#b3261e" stroke-width="2"/>
+  <text x="260.0" y="222" font-size="12" font-weight="bold" text-anchor="middle" fill="#b3261e">application ready: 3.0 s</text>
+  <path d="M20 240H740" stroke="#5b6b7a"/>
+  <path d="M20 236V244" stroke="#5b6b7a"/>
+  <text x="20" y="258" font-size="11" text-anchor="start">0 s</text>
+  <path d="M100 236V244" stroke="#5b6b7a"/>
+  <text x="100" y="258" font-size="11" text-anchor="middle">1 s</text>
+  <path d="M180 236V244" stroke="#5b6b7a"/>
+  <text x="180" y="258" font-size="11" text-anchor="middle">2 s</text>
+  <path d="M260 236V244" stroke="#5b6b7a"/>
+  <text x="260" y="258" font-size="11" text-anchor="middle">3 s</text>
+  <path d="M340 236V244" stroke="#5b6b7a"/>
+  <text x="340" y="258" font-size="11" text-anchor="middle">4 s</text>
+  <path d="M420 236V244" stroke="#5b6b7a"/>
+  <text x="420" y="258" font-size="11" text-anchor="middle">5 s</text>
+  <path d="M500 236V244" stroke="#5b6b7a"/>
+  <text x="500" y="258" font-size="11" text-anchor="middle">6 s</text>
+  <path d="M580 236V244" stroke="#5b6b7a"/>
+  <text x="580" y="258" font-size="11" text-anchor="middle">7 s</text>
+  <path d="M660 236V244" stroke="#5b6b7a"/>
+  <text x="660" y="258" font-size="11" text-anchor="middle">8 s</text>
+  <path d="M740 236V244" stroke="#5b6b7a"/>
+  <text x="740" y="258" font-size="11" text-anchor="middle">9 s</text>
+  <text x="20" y="284" font-size="12" text-anchor="start">U-Boot: no boot delay, no USB or network probe, falcon mode or a FIT image without decompression</text>
+  <text x="20" y="304" font-size="12" text-anchor="start">Kernel: fewer built-in drivers, LZ4 compression, quiet console, slow drivers as modules</text>
+  <text x="20" y="324" font-size="12" text-anchor="start">User space: start the application early, remove services from its critical chain</text>
+  <text x="20" y="348" font-size="11" text-anchor="start" fill="#44586b">Example values, to show the method. Measure your own board.</text>
+</svg>

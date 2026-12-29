@@ -1,0 +1,38 @@
+@page {
+  size: 338mm 190mm;
+  margin: 14mm 18mm 14mm;
+  @bottom-left { content: string(deck); font: 10pt "DejaVu Sans", sans-serif; color: #5b6b7a; }
+  @bottom-right { content: counter(page); font: 10pt "DejaVu Sans", sans-serif; color: #5b6b7a; }
+}
+@page title { background: #14304c; @bottom-left { content: none } @bottom-right { content: none } }
+
+html { font: 20pt/1.4 "DejaVu Sans", sans-serif; color: #1a222b; }
+section { break-after: page; }
+section:last-child { break-after: auto; }
+.title { page: title; padding-top: 48mm; color: #c9d8e6; }
+.title h1 { color: white; font-size: 38pt; string-set: deck content(); }
+h2 { color: #14304c; font-size: 25pt; margin: 0 0 6mm; padding-bottom: 2mm; border-bottom: 1.5pt solid #1f4e79; }
+h3 { color: #1f4e79; font-size: 18pt; margin: 4mm 0 2mm; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 9mm; }
+li { margin-bottom: 2mm; }
+a { color: #1f5f99; text-decoration: none; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.85em; background: #eef2f6; padding: 0 1mm; }
+pre { font-size: 16pt; line-height: 1.35; background: #f6f8fa; border-left: 3pt solid #1f4e79; padding: 3mm 4mm; margin: 0 0 4mm; white-space: pre-wrap; }
+pre code { background: none; padding: 0; }
+pre > code.sourceCode > span { display: inline !important; padding: 0 !important; text-indent: 0 !important; }
+table { border-collapse: collapse; width: 100%; font-size: 17pt; margin-bottom: 4mm; }
+th { background: #14304c; color: white; text-align: left; }
+th, td { padding: 1.8mm 3mm; border: 0.5pt solid #c3ced8; vertical-align: top; }
+th code { background: none; color: white; }
+figure { margin: 0; text-align: center; }
+figure img { width: 100% !important; height: 137mm !important; object-fit: contain; }
+p img { max-width: 100%; max-height: 137mm; }
+figcaption { display: none; }
+.caption { font-size: 12pt; color: #44586b; text-align: center; }
+blockquote { margin: 3mm 0; padding: 2mm 5mm; border-left: 4pt solid #1f5f99; background: #ecf3fa; }
+blockquote p { margin: 0; }
+blockquote.warning { border-color: #b3261e; background: #fcefee; }
+blockquote.legacy { border-color: #c98a1b; background: #fdf5e6; }
+blockquote.next { border-color: #2e7d4f; background: #edf7f1; }
+blockquote.trainer { font-size: 11pt; border-color: #7a8a99; background: #f4f6f8; }

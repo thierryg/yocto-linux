@@ -1,0 +1,30 @@
+# Lab 2: write the expected value after each "=" sign, without quotes.
+# Spaces at the start and at the end, and repeated spaces, do not count.
+# Part A. Assignment operators
+P01=
+P02=
+P03=
+P04=
+P05=
+P06=
+P07=
+# Part B. Append, prepend, and remove
+P08=
+P09=
+P10=
+# Part C. Conditional overrides
+P11=
+P12=
+P13=
+P14=
+# Part D. Several files
+P15=
+P16=
+P17=
+P18=
+# Part E. Python, variants, and missing variables
+P19=
+P20=
+P21=
+P21-native=
+P22=

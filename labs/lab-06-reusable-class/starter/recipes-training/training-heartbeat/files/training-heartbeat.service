@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic heartbeat in the system log
+
+[Service]
+EnvironmentFile=-/etc/default/training-heartbeat
+ExecStart=/usr/bin/training-heartbeat
+Restart=on-failure
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

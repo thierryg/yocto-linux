@@ -1,0 +1,5 @@
+boardinfo 1.0
+
+Prints the board model, the kernel release, and a label read from
+boardinfo.conf. The build option WITH_JSON=1 adds "boardinfo --json"
+and needs the json-c library.

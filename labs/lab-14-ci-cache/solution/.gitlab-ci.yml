@@ -1,0 +1,78 @@
+# Lab 14: GitLab CI pipeline.
+# Runners: self-hosted, Docker executor, one job per container.
+#   tag yocto-writer: protected runner, /srv/cache mounted read-write
+#   tag yocto-reader: no cache volume, HTTPS access to the cache only
+stages: [check, build, release]
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+default:
+  image: registry.example.com/yocto/build-host:6.0
+  interruptible: true
+  before_script:
+    # The pinned BitBake provides bitbake-setup, which fetches the rest.
+    - git clone --quiet --branch yocto-6.0.5 --depth 1 https://git.openembedded.org/bitbake
+    # HASHSERV_NETRC is a protected variable of type "file": empty in merge requests.
+    - if [ -n "${HASHSERV_NETRC:-}" ]; then install -m 600 "$HASHSERV_NETRC" ~/.netrc; fi
+
+parse:
+  stage: check
+  tags: [yocto-reader]
+  variables:
+    CI_ROLE: reader
+  script:
+    - ci/run.sh parse
+
+# The build and the tests share one job, because an ephemeral runner
+# keeps nothing between jobs.
+.build:
+  stage: build
+  timeout: 6h
+  script:
+    - ci/run.sh build
+    - ci/run.sh test
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    paths:
+      - ci-work/builds/training/build/tmp/log/oeqa/
+      - ci-work/builds/training/config/sources-fixed-revisions.json
+    reports:
+      junit: ci-work/builds/training/build/tmp/log/oeqa/junit.xml
+
+build:merge-request:
+  extends: .build
+  tags: [yocto-reader]
+  variables:
+    CI_ROLE: reader
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+build:main:
+  extends: .build
+  tags: [yocto-writer]
+  interruptible: false
+  variables:
+    CI_ROLE: writer
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+release:
+  stage: release
+  tags: [yocto-writer]
+  interruptible: false
+  variables:
+    CI_ROLE: writer
+    PUBLISH_DIR: $CI_PROJECT_DIR/release
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    # The tag was built on main: everything comes from the shared cache.
+    - ci/run.sh build
+    - ci/run.sh publish
+  artifacts:
+    paths: [release/]

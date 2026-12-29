@@ -1,0 +1,5 @@
+# LAB2-BEGIN
+P15 ?= "local"
+P16 = "local"
+P17:pn-predict = "local"
+# LAB2-END

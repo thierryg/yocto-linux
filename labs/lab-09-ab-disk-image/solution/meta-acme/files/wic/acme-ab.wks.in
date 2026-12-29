@@ -1,0 +1,10 @@
+# short-description: ACME A/B layout for eMMC or a virtio disk
+# long-description: Boot partition, two identical read-only root file system
+# slots, and a writable data partition that updates never touch.
+
+bootloader --ptable gpt
+
+part --source bootimg_partition --ondisk ${ACME_DISK} --fstype=vfat --label boot --part-name boot --active --align 4096 --fixed-size ${ACME_BOOT_SIZE}
+part / --source rootfs --ondisk ${ACME_DISK} --fstype=ext4 --label rootfs_a --part-name rootfs_a --align 4096 --fixed-size ${ACME_SLOT_SIZE}
+part --source rootfs --ondisk ${ACME_DISK} --fstype=ext4 --label rootfs_b --part-name rootfs_b --align 4096 --fixed-size ${ACME_SLOT_SIZE}
+part /data --ondisk ${ACME_DISK} --fstype=ext4 --label data --part-name data --use-label --fsoptions "defaults,noatime" --align 4096 --fixed-size ${ACME_DATA_SIZE}

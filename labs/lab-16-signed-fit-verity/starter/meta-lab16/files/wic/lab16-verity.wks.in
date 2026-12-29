@@ -1,0 +1,4 @@
+# short-description: Boot partition with a signed FIT image, and a dm-verity root partition
+part --source bootimg_partition --ondisk vda --fstype=vfat --part-name boot --label boot --align 4096 --fixed-size 96M
+part --source rawcopy --ondisk vda --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.${DM_VERITY_IMAGE_TYPE}.verity" --part-name rootfs --align 4096
+bootloader --ptable gpt
